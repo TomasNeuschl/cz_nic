@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "template-client"
+version = "0.1.0"
+description = "CLI client for template REST service"
+readme = "assignment/python/README.rst"
+authors = ["Tomas Neuschl <tm.neu003@gmail.com>"]
+packages = [{ include = "template_client", from = "assignment/python/src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+requests = "^2.31.0"
+typer = "^0.12.0"
+click = "<8.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+requests-mock = "^1.11.0"
+
+[tool.poetry.scripts]
+template-client = "template_client.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["assignment/python/tests"]
+
+[build-system]
+requires = ["poetry-core>=1.5.0"]
+build-backend = "poetry.core.masonry.api"
